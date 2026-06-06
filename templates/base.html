@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SadiReads</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+
+    <div class="glow glow1"></div>
+    <div class="glow glow2"></div>
+        <div class="logo">
+            Sadi<span>Reads</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#">Discover</a>
+            <a href="#">Library</a>
+            <a href="#">About</a>
+        </div>
+
+    <div class="nav-buttons">
+        {% if current_user.is_authenticated %}
+            <a href="/dashboard" class="login-btn">Dashboard</a>
+            <a href="/logout" class="signup-btn">Logout</a>
+        {% else %}
+            <a href="/login" class="login-btn">Login</a>
+            <a href="/signup" class="signup-btn">Sign Up</a>
+        {% endif %}
+    </div>
+
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>

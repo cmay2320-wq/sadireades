@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="auth-container">
+
+    <div class="auth-card">
+
+        <p class="tagline">Personal book matching</p>
+
+        <h1>Quick Questions</h1>
+
+        <p class="auth-text">
+            Answer these so SadiReads can recommend books that match your taste.
+        </p>
+
+        <form method="POST">
+
+            <div class="input-group">
+                <label>What genres do you like?</label>
+                <input type="text" name="genres" placeholder="Romance, fantasy, mystery..." required>
+            </div>
+
+            <div class="input-group">
+                <label>What mood should the book have?</label>
+                <input type="text" name="mood" placeholder="Soft, exciting, emotional..." required>
+            </div>
+
+            <div class="input-group">
+                <label>What is your reading goal?</label>
+                <input type="text" name="goal" placeholder="Relax, learn, escape..." required>
+            </div>
+
+            <button type="submit" class="auth-btn">Get Recommendations</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

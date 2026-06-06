@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="dashboard-container">
+
+    <div class="dashboard-header">
+        <div>
+            <p class="tagline">Your reading space</p>
+            <h1>Welcome to your library</h1>
+            <p class="dashboard-text">
+                Search books, save favourites, and get smart recommendations.
+            </p>
+        </div>
+
+        <a href="#" class="dashboard-btn">Find Books</a>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="dash-card">
+            <h2>Saved Books</h2>
+            <p class="dash-number">0</p>
+            <span>books in your library</span>
+        </div>
+
+       <div class="dash-card">
+           <h2>AI Picks</h2>
+
+           {% if recommendations %}
+               {% for book in recommendations %}
+                   <p>{{ book }}</p>
+               {% endfor %}
+           {% else %}
+               <p>Complete your questionnaire to get personal book recommendations.</p>
+           {% endif %}
+        </div>
+
+        <div class="dash-card">
+            <h2>Reading Goal</h2>
+            <p>No goal set yet.</p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
